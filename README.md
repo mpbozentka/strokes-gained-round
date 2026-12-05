@@ -25,16 +25,29 @@ Start a new chat and use the [starter message](#describe-your-round). Claude use
 
 ## ChatGPT
 
-Works on Free, Go, Plus and Pro using a ChatGPT **Project**: a folder that remembers files and instructions for every chat inside it.
+**Use the ChatGPT desktop app if you can.** It's the setup that's been tested start to finish.
 
-1. **Download the files:** [strokes-gained-chatgpt.zip](https://github.com/mpbozentka/strokes-gained-round/releases/latest/download/strokes-gained-chatgpt.zip), then double-click it to unzip. Inside you'll find a text file called `paste-into-instructions.txt` and a folder called `files-to-upload` with four files.
-2. In [ChatGPT](https://chatgpt.com), click **New project** in the sidebar. Name it "Strokes Gained".
-3. Open the project's **Instructions** (sometimes under the project's settings, ⋯ menu or gear icon). Open `paste-into-instructions.txt`, copy everything in it, paste it in, and save.
-4. Add the four files from `files-to-upload` to the project's **Files**. Upload all four. The calculator won't run if any are missing. Don't upload the instructions text file.
+### ChatGPT desktop app (Mac)
+
+1. Download [strokes-gained-round.zip](https://github.com/mpbozentka/strokes-gained-round/releases/latest/download/strokes-gained-round.zip) and double-click it to unzip. Move the `strokes-gained-round` folder somewhere it can stay, like **Documents**. ChatGPT reads it from there every time.
+2. In the ChatGPT app, choose **File → New Project…** from the menu bar. Name it "Strokes Gained".
+3. Under **Source folders**, click **Add** and pick the `strokes-gained-round` folder. Click **Create project**, then **Trust folder** when it asks.
+4. Start a new chat in the project and switch the toggle at the top of the window from **Chat** to **Work**. This step matters: in Chat mode ChatGPT ignores the folder and guesses at the math.
+
+Use the [starter message](#describe-your-round). When it's working you'll see "Ran a command" in its activity. That's the calculator.
+
+### ChatGPT website
+
+Uses a ChatGPT **Project**, which remembers files and instructions for every chat inside it.
+
+1. Download [strokes-gained-chatgpt.zip](https://github.com/mpbozentka/strokes-gained-round/releases/latest/download/strokes-gained-chatgpt.zip) and double-click it to unzip. Inside you'll find `paste-into-instructions.txt` and a folder called `files-to-upload` with four files.
+2. At [chatgpt.com](https://chatgpt.com), hover over **Projects** in the sidebar and click **+** (New project). Name it "Strokes Gained".
+3. Click the project's **⋯** menu → **Project settings**. Open `paste-into-instructions.txt`, copy everything, paste it into **Instructions**, and click **Save**.
+4. Open the project's **Sources** tab, click **Add sources**, and upload all four files from `files-to-upload`. Don't upload the instructions file.
 
 Start a new chat inside the project and use the [starter message](#describe-your-round).
 
-**If ChatGPT says it can't run the calculator:** attach the same four files directly to your chat message with the paperclip/+ button and ask again. If it starts doing the math in its head instead, stop it. Those numbers aren't trustworthy, which is why the calculator exists.
+**If the upload fails with a storage limit error**, or ChatGPT says it can't run the calculator, attach the four files directly to your chat message with the **+** button and ask again. If it starts doing the math in its head instead, stop it. Those numbers aren't trustworthy, which is why the calculator exists.
 
 **On a ChatGPT Business, Enterprise or Edu account?** You may have a **Skills** page instead (Plugins → Skills → Add → Upload from your computer). Upload the Claude zip from step 1 of the [Claude](#claude) section. Same file, works there too.
 
@@ -129,6 +142,7 @@ Exit codes: `0` all holes calculated, `1` some rejected, `2` none usable.
 
 ```
 SKILL.md                              the skill itself
+AGENTS.md                             points folder-based agents (ChatGPT Work mode) at SKILL.md and the calculator
 scripts/calculate_strokes_gained.py   the calculator, no dependencies
 references/pga-tour-baselines.csv     the benchmark table
 references/methodology.md             the math, and its limits
